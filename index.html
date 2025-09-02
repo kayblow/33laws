@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>33 Laws of Financial Mastery — Order</title>
+
+  <!-- Tailwind CDN (for quick styling) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --card: rgba(255,255,255,0.04);
+      --muted: #9ca3af;
+      --accent1: #00f2fe;
+      --accent2: #4facfe;
+    }
+    body {
+      background: radial-gradient(800px 400px at 10% 10%, rgba(0,242,254,0.04), transparent),
+                  radial-gradient(1000px 600px at 90% 8%, rgba(79,172,254,0.03), transparent),
+                  var(--bg);
+      color: #e6eef8;
+      min-height: 100vh;
+      -webkit-font-smoothing:antialiased;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    .glass { background: var(--card); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.04); }
+    .neon { background: linear-gradient(90deg, var(--accent1), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-accent { background: linear-gradient(90deg, var(--accent1), var(--accent2)); color: #07101a; }
+    .fade { animation: fadeIn .6s cubic-bezier(.22,.9,.35,1) both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity:1; transform:none; } }
+
+    /* small niceties */
+    .input-focus:focus { outline: none; box-shadow: 0 6px 30px rgba(79,172,254,0.07); border-color: rgba(79,172,254,0.3); }
+    .file-preview { max-height: 120px; max-width: 160px; object-fit: contain; border-radius: 8px; }
+    .small-muted { color: var(--muted); font-size: 0.92rem; }
+    @media (max-width: 640px) {
+      .responsive-grid { grid-template-columns: 1fr !important; }
+    }
+
+    /* ✅ Make typed text and placeholders clearly visible in dark inputs */
+    input, select, textarea { color: #555555 !important; caret-color: #555555; }
+    ::placeholder { color: #d1d5db; opacity: 1; } /* lighter placeholder for contrast */
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="max-w-6xl mx-auto px-6 py-8">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="h-12 w-12 rounded-xl flex items-center justify-center bg-white/6 text-2xl">📘</div>
+        <div>
+          <div class="text-sm text-white/70">Book</div>
+          <div class="text-2xl font-bold neon">33 Laws of Financial Mastery</div>
+        </div>
+      </div>
+      <nav class="hidden md:flex gap-6 text-sm text-white/70">
+        <a href="#about" class="hover:text-white">About</a>
+        <a href="#order" class="hover:text-white">Order</a>
+        <a href="#contact" class="hover:text-white">Contact</a>
+        <a href="https://wa.me/26772347753" target="_blank" class="text-green-300 hover:text-green-200">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero / Book -->
+  <main class="max-w-6xl mx-auto px-6 pb-12">
+    <section id="about" class="grid md:grid-cols-2 gap-8 items-start mb-10">
+      <article class="glass p-8 rounded-2xl fade">
+        <div class="flex items-start gap-6">
+          <img src="kabelo.jpg" alt="Kabelo Segomotso Gabalaolwe" class="w-28 h-28 rounded-2xl object-cover ring-1 ring-white/6 shadow" />
+          <div>
+            <h1 class="text-2xl font-extrabold neon">Kabelo Segomotso Gabalaolwe</h1>
+            <p class="small-muted mt-1">Entrepreneur • IT & Cybersecurity Professional • Author</p>
+          </div>
+        </div>
+
+        <h3 class="mt-6 text-xl font-semibold">About the Book</h3>
+        <p class="text-gray-300 mt-2 leading-relaxed">
+          <strong>33 Laws of Financial Mastery</strong> distils practical, battle-tested rules and tactics for building sustainable wealth.
+          Written with Southern African realities in mind, the book covers mindset, cashflow, funding, marketing, systems, taxation and legacy.
+          Each "law" ends with a simple weekly action so readers can build momentum and results — not just theory.
+        </p>
+
+        <h4 class="mt-4 font-semibold">Why this book matters</h4>
+        <ul class="list-inside list-disc text-gray-300 mt-2 space-y-1">
+          <li>Localised Botswana & Southern Africa examples</li>
+          <li>Actionable templates and money-first execution plans</li>
+          <li>For founders, professionals, and anyone serious about compounding results</li>
+        </ul>
+
+        <div class="mt-6 text-sm small-muted">
+          <div>Publisher: ProTech Support (Pty) Ltd — Serowe</div>
+          <div>Pages: ~300 • Format: Paperback & eBook</div>
+        </div>
+      </article>
+
+      <aside class="glass p-8 rounded-2xl fade">
+        <div class="text-center">
+          <div class="text-sm small-muted">Paperback</div>
+          <div class="text-3xl font-bold mt-2">BWP <span id="heroPrice">299.95</span></div>
+          <div class="small-muted mt-1">Buy 2+ copies = BWP 249.95 each</div>
+        </div>
+
+        <div class="mt-6 flex items-center gap-3 justify-center">
+          <label class="small-muted">Qty</label>
+          <input id="heroQty" type="number" min="1" value="1" class="input-focus w-20 p-2 rounded bg-white/4 text-center" />
+          <button id="heroAdd" class="btn-accent px-4 py-2 rounded-md font-semibold">Add to Cart</button>
+        </div>
+
+        <div class="mt-6 text-center">
+          <a href="#order" class="text-sm text-white/80 hover:underline">Go to checkout</a>
+        </div>
+      </aside>
+	  
+	  
+	  <aside class="glass p-8 rounded-2xl fade">
+        <div class="text-center">
+          <div class="text-sm small-muted">E-Book</div>
+          <div class="text-3xl font-bold mt-2">BWP <span id="heroPrice">149.95</span></div>
+          <div class="small-muted mt-1"></div>
+        </div>
+
+        <div class="mt-6 flex items-center gap-3 justify-center">
+          <button id="heroAdd" class="btn-accent px-4 py-2 rounded-md font-semibold">Add to Cart</button>
+        </div>
+
+        <div class="mt-6 text-center">
+          <a href="#order" class="text-sm text-white/80 hover:underline">Go to checkout</a>
+        </div>
+      </aside>
+	  
+	  
+    </section>
+
+    <!-- ORDER / CHECKOUT -->
+    <section id="order" class="glass p-8 rounded-2xl fade">
+      <h2 class="text-2xl neon font-bold mb-4">Order & Checkout</h2>
+
+      <form id="orderForm" class="grid grid-cols-1 md:grid-cols-3 gap-6 responsive-grid">
+
+        <!-- LEFT: buyer details -->
+        <div class="md:col-span-2 space-y-3">
+          <div class="grid md:grid-cols-2 gap-3">
+            <div>
+              <label class="text-sm small-muted">Full name</label>
+              <input type="text" id="buyer name" name="buyer_name" required class="input-focus w-full p-3 rounded bg-white/4" placeholder="Your full name"  required />
+            </div>
+            <div>
+              <label class="text-sm small-muted">Email</label>
+              <input name="buyer_email" type="email" required class="input-focus w-full p-3 rounded bg-white/4" placeholder="you@example.com"  required />
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-3">
+            <div>
+              <label class="text-sm small-muted">Phone</label>
+              <input name="buyer_phone" required class="input-focus w-full p-3 rounded bg-white/4" placeholder="+267 7x xxx xxx"  required />
+            </div>
+
+            <div>
+              <label type="text" class="text-sm small-muted">Village / Town</label>
+              <!-- Searchable dropdown implemented with datalist + JS suggestions -->
+              <input id="villageInput" name="buyer_village" list="villageList" autocomplete="off" placeholder="Start typing to search..." class="input-focus w-full p-3 rounded bg-white/4" required />
+              <datalist id="villageList"></datalist>
+              <p class="text-xs small-muted mt-1">Start typing and pick from the suggestions (Botswana villages list included).</p>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-sm small-muted">Quantity</label>
+            <input id="qty" name="quantity" type="number" min="1" value="1" required class="input-focus w-36 p-2 rounded bg-white/4" />
+            <p class="text-xs small-muted mt-1">1 copy = P299.95 • 2+ copies = P249.95 each (auto-applied)</p>
+          </div>
+
+          <div>
+            <label class="text-sm small-muted">Delivery method</label>
+            <select id="delivery" name="delivery" class="input-focus w-full p-3 rounded bg-white/4">
+              <option value="Self-Collection (Serowe)">Self-Collection (Serowe)</option>
+              <option value="Bus (extra charges may apply)">Bus (extra charges may apply)</option>
+              <option value="Courier (extra charges may apply)">Courier (extra charges may apply)</option>
+            </select>
+            <p id="deliveryNote" class="text-xs text-yellow-300 mt-1">Note: For Bus & Courier we will confirm delivery charges via WhatsApp; customer pays upon delivery.</p>
+          </div>
+
+          <div>
+            <label class="text-sm small-muted">Payment method</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2">
+              <label class="flex items-center gap-2 p-2 rounded bg-white/6 cursor-pointer">
+                <input type="radio" name="payment_method" value="FNB Bank Transfer" checked />
+                <span>FNB Transfer</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded bg-white/6 cursor-pointer">
+                <input type="radio" name="payment_method" value="Orange Money" />
+                <span>Orange Money</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 rounded bg-white/6 cursor-pointer">
+                <input type="radio" name="payment_method" value="Mascom MyZaka" />
+                <span>Mascom MyZaka</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-sm small-muted">Upload proof of payment (optional)</label>
+            <input id="proof" type="file" accept="image/*,.pdf" class="w-full" />
+            <div id="proofPreview" class="mt-3"></div>
+            <p class="text-xs small-muted mt-2">Uploading proof is optional — you can also send it via WhatsApp after placing the order.</p>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: order summary & payment info -->
+        <aside class="space-y-4 p-4 glass rounded-lg">
+          <h3 class="text-lg font-semibold">Order summary</h3>
+          <div class="text-black-300">
+            <div>Unit price: <span id="unitPrice">P299.95</span></div>
+            <div>Quantity: <span id="summaryQty">1</span></div>
+            <div class="font-bold mt-2">Total: <span id="summaryTotal">P299.95</span></div>
+          </div>
+
+          <div class="pt-4 border-t border-white/6">
+            <h4 class="font-semibold mt-3">Payment details</h4>
+            <div id="fnbPanel" class="text-sm text-black-300 mt-2">
+              <div><strong>FNB Botswana</strong> — Serowe (Branch 2853)</div>
+              <div>Account: <strong>62323393116</strong></div>
+              <div>Acct Name: Kabelo Segomotso Gabalaolwe</div>
+              <div>Sort: 285367 • SWIFT: FIRNBWGX</div>
+              <!-- ✅ QR for FNB -->
+              <div class="mt-3 flex justify-center">
+                <img src="assets/fnb-qr.png" alt="FNB QR Code" class="w-40 h-auto rounded-md shadow" />
+              </div>
+            </div>
+
+            <div id="orangePanel" class="text-sm text-gray-300 mt-3 hidden">
+              <div><strong>Orange Money</strong></div>
+              <div>Number: <strong>+267 72 347 753</strong></div>
+			  <div>Acct Name: Kabelo Segomotso Gabalaolwe</div>
+              <!-- ✅ QR for Orange Money -->
+              <div class="mt-3 flex justify-center">
+                <img src="assets/orange-qr.png" alt="Orange Money QR Code" class="w-40 h-auto rounded-md shadow" />
+              </div>
+            </div>
+
+            <div id="myzakaPanel" class="text-sm text-gray-300 mt-3 hidden">
+              <div><strong>Mascom MyZaka</strong></div>
+              <div>Number: <strong>+267 75 903 602</strong></div>
+			  <div>Acct Name: Kabelo Segomotso Gabalaolwe</div>
+              <!-- ✅ QR for MyZaka -->
+              <div class="mt-3 flex justify-center">
+                <img src="assets/myzaka-qr.png" alt="MyZaka QR Code" class="w-40 h-auto rounded-md shadow" />
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4">
+            <button id="placeOrder" type="button" class="btn-accent w-full py-3 rounded-md font-bold">Place Order</button>
+            <button id="placeOrderSend" type="submit" class="hidden"></button>
+          </div>
+
+          <div class="mt-3 text-xs small-muted">
+            After placing order you will be prompted to confirm via WhatsApp. We will not charge shipping automatically — any bus/courier fees are paid on delivery and confirmed with you on WhatsApp.
+          </div>
+        </aside>
+      </form>
+    </section>
+
+    <!-- contact -->
+    <section id="contact" class="mt-8">
+      <div class="glass p-6 rounded-lg">
+        <h3 class="text-lg font-semibold neon">Contact & Support</h3>
+        <p class="small-muted mt-2">Questions? Email <a href="mailto:kbgabalaolwe@gmail.com" class="underline">kbgabalaolwe@gmail.com</a> or WhatsApp <a href="https://wa.me/26772347753" class="text-green-300">+267 72 347 753</a>.</p>
+      </div>
+    </section>
+
+    <!-- success modal -->
+    <div id="successModal" class="fixed inset-0 hidden items-center justify-center bg-black/70 p-6">
+      <div class="glass rounded-2xl p-6 max-w-xl text-center">
+        <h3 class="text-xl font-bold neon">Order received</h3>
+        <p class="text-gray-300 mt-2">Thank you — your order has been sent to our inbox. Please confirm your payment via WhatsApp so we can schedule delivery/collection.</p>
+        <div class="mt-4 flex justify-center gap-3">
+          <a id="waConfirm" class="btn-accent px-4 py-2 rounded">Open WhatsApp</a>
+          <button id="closeSuccess" class="px-4 py-2 rounded border border-white/6">Close</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-6 py-8 text-center small-muted">
+    © <span id="year"></span> Kabelo Segomotso Gabalaolwe — All rights reserved.
+  </footer>
+
+<script>
+/* ===========================
+   EmailJS initialization
+   =========================== */
+emailjs.init("md84svZuiGVAuieXA"); // your Public Key
+
+/* ===========================
+   Villages list (sample + extendable)
+   - This array contains a large selection of towns & villages in Botswana.
+   - You can extend this list later; it is used for datalist suggestions.
+   =========================== */
+const VILLAGES = [
+  "Gaborone","Francistown","Molepolole","Maun","Serowe","Palapye","Selibe-Phikwe","Ghanzi",
+  "Jwaneng","Lobatse","Kanye","Letlhakane","Orapa","Mochudi","Mahalapye","Kasane","Nata",
+  "Shakawe","Sowa (Letlhakane)","Sefhare","Sikwane","Bobonong","Motlhabaneng","Phikwe",
+  "Tonota","Tutume","Ramotswa","Kgamane","Nata","Tsabong","MATABELE","Nxai Pan",
+  "Rakops","Nokaneng","Xaxaba","Nokaneng","Sikgwaphane","Mochudi","Mopipi",
+  "Debswana (Orapa region)","Bokaa","Mmamashia","Otse","Kgoro","Kgaphamadi","Metsimotlhabe",
+  "Mochudi","Mmadinare","Mahalapye","Palapye","Molepolole","Sebina","Letlhakeng",
+  "Mokubilo","Phake","Mokgware","Shoshong","Bobirwa","Ramotswa","Tlokweng","Zebediela",
+  "Manyana","Nokaneng","Gumare","Takatokwane","Mokgwareng","Mogoditshane","Moremogolo",
+  "Sangwali","Gamodubu","Tswana Village","Kopong","Hukuntsi","Kuke","Lehututu","Mmadikwe",
+  "Sovorth","Seolwane","Kopong","Mokuti","Phuthego","Mmashoro","Letsibogo","Mosetse",
+  "Tebelopele","Molepolole","AlsoBotswanaVillage1","AlsoBotswanaVillage2"
+];
+
+/* populate datalist */
+const villageList = document.getElementById('villageList');
+VILLAGES.forEach(v => {
+  const opt = document.createElement('option');
+  opt.value = v;
+  villageList.appendChild(opt);
+});
+
+/* small helper to filter suggestions if you want a richer UI later */
+function suggestVillages(prefix) {
+  const p = (prefix || '').toLowerCase();
+  return VILLAGES.filter(v => v.toLowerCase().includes(p)).slice(0, 12);
+}
+
+/* ===========================
+   DOM references
+   =========================== */
+const heroQty = document.getElementById('heroQty');
+const heroAdd = document.getElementById('heroAdd');
+const heroPrice = document.getElementById('heroPrice');
+
+const qty = document.getElementById('qty');
+const summaryQty = document.getElementById('summaryQty');
+const summaryTotal = document.getElementById('summaryTotal');
+const unitPrice = document.getElementById('unitPrice');
+
+const delivery = document.getElementById('delivery');
+const deliveryNote = document.getElementById('deliveryNote');
+
+const proof = document.getElementById('proof');
+const proofPreview = document.getElementById('proofPreview');
+
+const placeOrder = document.getElementById('placeOrder');
+const orderForm = document.getElementById('orderForm');
+
+const fnbPanel = document.getElementById('fnbPanel');
+const orangePanel = document.getElementById('orangePanel');
+const myzakaPanel = document.getElementById('myzakaPanel');
+
+const successModal = document.getElementById('successModal');
+const waConfirm = document.getElementById('waConfirm');
+const closeSuccess = document.getElementById('closeSuccess');
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ===========================
+   Pricing logic
+   - 1 copy = P299.95
+   - 2+ copies = P249.95 each
+   =========================== */
+function computeUnit(q) {
+  q = parseInt(q) || 1;
+  return q >= 2 ? 249.95 : 299.95;
+}
+function money(n) {
+  return 'P' + Number(n).toFixed(2);
+}
+function recalc() {
+  const q = parseInt(qty.value) || 1;
+  const u = computeUnit(q);
+  const total = u * q;
+  unitPrice.textContent = money(u);
+  summaryQty.textContent = q;
+  summaryTotal.textContent = money(total);
+  heroPrice.textContent = money(computeUnit(parseInt(heroQty.value || 1)));
+}
+heroQty.addEventListener('input', () => {
+  heroPrice.textContent = money(computeUnit(parseInt(heroQty.value || 1)));
+});
+heroAdd.addEventListener('click', () => {
+  qty.value = heroQty.value || 1;
+  window.location.hash = '#order';
+  recalc();
+});
+qty.addEventListener('input', recalc);
+recalc();
+
+/* ===========================
+   Delivery behavior
+   - Always visible; show note when Bus/Courier selected.
+   =========================== */
+delivery.addEventListener('change', () => {
+  const v = delivery.value;
+  if (v.includes('Bus') || v.includes('Courier')) {
+    deliveryNote.textContent = 'Note: Bus & Courier fees vary by location. We will confirm the final delivery fee with you on WhatsApp; customer pays upon delivery.';
+  } else {
+    deliveryNote.textContent = 'Self-collection available in Serowe (no delivery fee).';
+  }
+});
+
+/* ===========================
+   Proof-of-payment preview
+   - We preview image files; for PDFs we show filename only.
+   - File is not attached/sent to EmailJS (EmailJS free plan limitation).
+   =========================== */
+proof.addEventListener('change', (e) => {
+  proofPreview.innerHTML = '';
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const fname = document.createElement('div');
+  fname.className = 'text-sm small-muted';
+  fname.textContent = 'Selected file: ' + f.name;
+  proofPreview.appendChild(fname);
+
+  if (f.type.startsWith('image/')) {
+    const img = document.createElement('img');
+    img.className = 'file-preview mt-2';
+    img.alt = 'preview';
+    proofPreview.appendChild(img);
+    const reader = new FileReader();
+    reader.onload = (ev) => img.src = ev.target.result;
+    reader.readAsDataURL(f);
+  } else {
+    // PDF or other: we show an icon + name
+    const pdf = document.createElement('div');
+    pdf.className = 'mt-2 text-sm small-muted';
+    pdf.textContent = 'PDF file ready: ' + f.name;
+    proofPreview.appendChild(pdf);
+  }
+});
+
+/* ===========================
+   Payment panel toggle based on radio
+   =========================== */
+orderForm.addEventListener('change', (ev) => {
+  if (ev.target && ev.target.name === 'payment_method') {
+    const pm = ev.target.value;
+    fnbPanel.classList.add('hidden'); orangePanel.classList.add('hidden'); myzakaPanel.classList.add('hidden');
+    if (pm.includes('FNB')) fnbPanel.classList.remove('hidden');
+    if (pm.includes('Orange')) orangePanel.classList.remove('hidden');
+    if (pm.includes('MyZaka')) myzakaPanel.classList.remove('hidden');
+  }
+});
+
+/* ===========================
+   Build WhatsApp message (prefilled)
+   =========================== */
+function buildWhatsAppMessage(data) {
+  const q = parseInt(data.quantity) || 1;
+  const u = computeUnit(q);
+  const total = (u*q).toFixed(2);
+  const msg = [
+    `Hello Kabelo, I'd like to order the book.`,
+    `Name: ${data.buyer_name}`,
+    `Phone: ${data.buyer_phone}`,
+    `Email: ${data.buyer_email}`,
+    `Village: ${data.buyer_village}`,
+    `Qty: ${q}`,
+    `Unit: P${u.toFixed(2)}`,
+    `Total: P${total}`,
+    `Delivery: ${data.delivery}`,
+    `Payment method: ${data.payment_method}`,
+    `Proof attached: ${data.proof_filename || 'No'}`,
+    '',
+    'Please confirm delivery charges (if any) and next steps.'
+  ].join('\n');
+  return encodeURIComponent(msg);
+}
+
+/* ===========================
+   Place order -> EmailJS + open WhatsApp
+   =========================== */
+placeOrder.addEventListener('click', async () => {
+  const name = orderForm.buyer_name.value?.trim();
+  const email = orderForm.buyer_email.value?.trim();
+  const phone = orderForm.buyer_phone.value?.trim();
+  const village = orderForm.buyer_village.value?.trim();
+  const q = parseInt(orderForm.quantity.value) || 1;
+  if (!name || !email || !phone || !village) {
+    alert('Please fill your name, email, phone and village.');
+    return;
+  }
+
+  const payment_method = orderForm.querySelector('input[name="payment_method"]:checked')?.value || 'FNB Bank Transfer';
+  const deliveryMethod = orderForm.delivery.value;
+  const unit = computeUnit(q);
+  const total = (unit * q).toFixed(2);
+
+  const proofFile = proof.files && proof.files[0];
+  const proof_filename = proofFile ? proofFile.name : '';
+
+  const templateParams = {
+    name: name,
+    email: email,
+    title: `Book Order - ${q} copy/copies`,
+    message:
+      `Order Details:\n` +
+      `Name: ${name}\n` +
+      `Email: ${email}\n` +
+      `Phone: ${phone}\n` +
+      `Village: ${village}\n` +
+      `Quantity: ${q}\n` +
+      `Unit Price: P${unit.toFixed(2)}\n` +
+      `Total: P${total}\n` +
+      `Delivery: ${deliveryMethod}\n` +
+      `Payment Method: ${payment_method}\n` +
+      `Proof filename: ${proof_filename}\n\n` +
+      `Note: If Bus/Courier chosen, delivery fees will be discussed and paid on delivery via WhatsApp.`
+  };
+
+  try {
+    await emailjs.send('service_2mccqfg','template_wieyynw', templateParams);
+
+    successModal.classList.remove('hidden');
+    successModal.classList.add('flex');
+
+    const wa = buildWhatsAppMessage({
+      buyer_name: name,
+      buyer_phone: phone,
+      buyer_email: email,
+      buyer_village: village,
+      quantity: q,
+      delivery: deliveryMethod,
+      payment_method: payment_method,
+      proof_filename: proof_filename
+    });
+
+    const waUrl = `https://wa.me/26772347753?text=${wa}`;
+    waConfirm.href = waUrl;
+
+    orderForm.reset();
+    recalc();
+    proofPreview.innerHTML = '';
+  } catch (err) {
+    console.error('EmailJS error:', err);
+    alert('Failed to submit order. Please try again or WhatsApp directly.');
+  }
+});
+
+/* ===========================
+   success modal close
+   =========================== */
+closeSuccess.addEventListener('click', () => {
+  successModal.classList.add('hidden');
+  successModal.classList.remove('flex');
+});
+
+/* ===========================
+   real-time update for summary & WA link
+   =========================== */
+orderForm.addEventListener('input', () => {
+  recalc();
+  const data = {
+    buyer_name: orderForm.buyer_name.value || '',
+    buyer_phone: orderForm.buyer_phone.value || '',
+    buyer_email: orderForm.buyer_email.value || '',
+    buyer_village: orderForm.buyer_village.value || '',
+    quantity: orderForm.quantity.value || '1',
+    delivery: orderForm.delivery.value || '',
+    payment_method: orderForm.querySelector('input[name="payment_method"]:checked')?.value || 'FNB Bank Transfer',
+    proof_filename: proof.files && proof.files[0] ? proof.files[0].name : ''
+  };
+  const msg = buildWhatsAppMessage(data);
+  const waQuick = document.querySelector('a[href^="https://wa.me/26772347753"]');
+  if (waQuick) waQuick.href = `https://wa.me/26772347753?text=${msg}`;
+});
+
+/* initialize */
+recalc();
+delivery.dispatchEvent(new Event('change'));
+
+document.querySelector("form").addEventListener("submit", function(event) {
+    const firstName = document.getElementById("firstName").value.trim();
+    const surname = document.getElementById("surname").value.trim();
+
+    // Regex: only letters and spaces, minimum 3 characters
+    const namePattern = /^[A-Za-z]{3,}(?: [A-Za-z]+)*$/;
+
+    if (!namePattern.test(firstName)) {
+        alert("Please enter a valid first name (letters only, min 3 characters).");
+        event.preventDefault(); // Stop form from submitting
+        return;
+    }
+
+    if (!namePattern.test(surname)) {
+        alert("Please enter a valid surname (letters only, min 3 characters).");
+        event.preventDefault();
+        return;
+    }
+});
+
+</script>
+</body>
+</html>
